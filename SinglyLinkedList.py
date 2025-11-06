@@ -56,7 +56,7 @@ class SinglyLinkedList:
         current.next = new_node
 
         if current == self.__tail:  
-            self.__tail = new_node  
+            self.__tail = new_node          
 
         self.__count += 1
 
@@ -84,3 +84,57 @@ class SinglyLinkedList:
 
     def __len__(self):
         return self.__count             
+
+class SplitEvensOdds(SinglyLinkedList):
+   
+    def split_evens_odds(self):
+      
+       
+        current = self._SinglyLinkedList__head
+
+        ev_head = ev_tail = None
+        ev_count = 0
+        od_head = od_tail = None
+        od_count = 0
+
+        while current:
+            next_node = current.next  
+            current.next = None       
+
+            if isinstance(current.data, int) and (current.data % 2 == 0):
+              
+                if ev_head is None:
+                    ev_head = ev_tail = current
+                else:
+                    ev_tail.next = current
+                    ev_tail = current
+                ev_count += 1
+            else:
+            
+                if od_head is None:
+                    od_head = od_tail = current
+                else:
+                    od_tail.next = current
+                    od_tail = current
+                od_count += 1
+
+            current = next_node
+
+       
+        self._SinglyLinkedList__head = None
+        self._SinglyLinkedList__tail = None
+        self._SinglyLinkedList__count = 0
+
+        
+        evens = SinglyLinkedList()
+        odds = SinglyLinkedList()
+
+        evens._SinglyLinkedList__head = ev_head
+        evens._SinglyLinkedList__tail = ev_tail
+        evens._SinglyLinkedList__count = ev_count
+
+        odds._SinglyLinkedList__head = od_head
+        odds._SinglyLinkedList__tail = od_tail
+        odds._SinglyLinkedList__count = od_count
+
+        return evens, odds

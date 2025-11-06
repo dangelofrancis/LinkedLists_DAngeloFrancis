@@ -1,4 +1,5 @@
 from SinglyLinkedList import SinglyLinkedList
+from SinglyLinkedList import SplitEvensOdds
 from stack import Stack
 
 def format_list(sll: SinglyLinkedList) -> str:
@@ -77,13 +78,11 @@ def main():
     sb3 = rebuild_remove_first_occurrence(sb, 30)
     print("Delete the interior node: " + format_list(sb3))
 
-    # ---- Non-recursive reverse print test----
     s_rev = SinglyLinkedList()
     s_rev.build_forward_list([10, 20, 30, 40, 50])
     print("---- Non-recursive reverse print test----")
     print("Insertion order: " + format_list(s_rev))
 
-    # Reverse order (recursive) - build the string here to control formatting
     vals = list(s_rev)
     if vals:
         rec = "None <- " + " <- ".join(map(str, reversed(vals))) + " <- Head"
@@ -91,7 +90,6 @@ def main():
         rec = "None <- Head"
     print("Reverse order (recursive): " + rec)
 
-    # Reverse order (non-recursive) uses stack.py
     nonrec = reverse_print_non_recursive(s_rev)
     print("Reverse order (non-recursive): " + nonrec)
 
@@ -106,6 +104,29 @@ def main():
 
     s_no_6 = remove_all_by_rebuild(s_no_1, 6)
     print("Removing 6 and all duplicates: " + format_list(s_no_6))
+
+    # ---- Split Evens and Odds test ----
+    s_even_odd = SplitEvensOdds()
+    s_even_odd.build_forward_list([1, 2, 3, 4, 5, 6, 7, 8, 15, 14, 13, 12, 11, 10, 9])
+    evens, odds = s_even_odd.split_evens_odds()
+
+    print("---- Split Evens and Odds test ----")
+    print("Evens: " + format_list(evens))
+    print("Odds: " + format_list(odds))
+
+    s_orig = SplitEvensOdds()
+    s_orig.build_forward_list([1,2,3,4,5,6,7,8,15,14,13,12,11,10,9])
+    print("Original list:")
+    s_orig.display()
+
+    evens, odds = s_orig.split_evens_odds()
+
+    print("\nEvens list:")
+    evens.display()
+    print("Odds list:")
+    odds.display()
+    print("\nOriginal after split (should be empty):")
+    s_orig.display()
 
 if __name__ == "__main__":
     main()
